@@ -32,6 +32,7 @@ mkdir -p dist
 DMG="dist/Logologo-$VERSION.dmg"
 rm -f "$DMG"
 hdiutil create -volname "Logologo $VERSION" -srcfolder "$STAGE" -fs HFS+ -format UDZO -imagekey zlib-level=9 -ov "$DMG" >/dev/null
-codesign --force -s - "$DMG"
+# Do NOT codesign the DMG without a Developer ID + notarization: Gatekeeper refuses to
+# open a downloaded DMG with an ad-hoc signature, whereas an unsigned DMG mounts normally.
 hdiutil verify "$DMG" >/dev/null
 echo "Built $(pwd)/$DMG ($(du -h "$DMG" | cut -f1 | tr -d ' '))"
