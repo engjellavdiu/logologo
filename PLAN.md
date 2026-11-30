@@ -46,7 +46,9 @@ Sources/Logologo/
     ExportView.swift               // output folder, progress bar, errors list, "Show in Finder"
 Sources/LogologoSelfTest/main.swift  // `swift run LogologoSelfTest` (CLT has no XCTest / usable swift-testing)
 build.sh                           // swift build -c release → Logologo.app (Info.plist, ad-hoc codesign), installs to /Applications (--no-install to skip)
-Scripts/make-dmg.sh                // drag-to-install DMG → dist/Logologo-<version>.dmg
+Scripts/make-dmg.sh                // styled drag-to-install DMG → dist/Logologo-<version>.dmg
+Scripts/make-dmg-background.swift  // installer window background (1x + 2x)
+install.sh                         // curl | bash installer for the latest release
 Scripts/make-testkit.swift         // sample photos + logo for manual testing → TestKit/
 Scripts/testkit-check.sh           // before/after checksums proving originals are untouched
 Scripts/make-icon.swift            // draws the app icon → Resources/AppIcon.icns (+ AppIcon-1024.png preview)
@@ -90,7 +92,8 @@ The preview and the renderer both call `Placement.frame`, so what the user sees 
 - [x] `swift build`, `swift run LogologoSelfTest` (57/57 checks), and `./build.sh` all succeed
 - [x] Manual end-to-end check with the test kit (below)
 - [x] About panel credits (Engjell Avdiu, email, repo link) + Help → Logologo on GitHub
-- [x] Installer: `Scripts/make-dmg.sh` → `dist/Logologo-<version>.dmg` (app + Applications link + Read Me First), published as a GitHub release
+- [x] Installer: `Scripts/make-dmg.sh` → `dist/Logologo-<version>.dmg`. It is a styled window: the background from `Scripts/make-dmg-background.swift` shows an arrow and first-launch help, Finder places the icons, and the DMG is unsigned so downloads open. It is published as a GitHub release.
+- [x] One-line installer: `install.sh` (`curl … | bash`) downloads the latest release DMG and installs it to /Applications
 
 ## Verification
 **Automated:** run `swift run LogologoSelfTest`. It covers preset geometry, opacity, unique naming, that originals are untouched, orientation, transparency, and folder scanning.

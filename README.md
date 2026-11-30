@@ -21,15 +21,25 @@ Placement is relative to each image, so one setting looks right on landscape, po
 
 ## Install
 
+**Requirements:** macOS 14 Sonoma or later, on an Apple Silicon (M-series) Mac.
+
+### Option 1: Terminal (quickest, no security prompt)
+
+Paste this into Terminal:
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/engjellavdiu/logologo/main/install.sh | bash
+```
+
+It downloads the latest release and puts Logologo in your Applications folder. You can [read the script](install.sh) first. Run the same command again to update.
+
+### Option 2: Download the installer
+
 1. Download **`Logologo-<version>.dmg`** from the [latest release](https://github.com/engjellavdiu/logologo/releases/latest).
 2. Open it and drag **Logologo** onto **Applications**.
+3. Open Logologo from Applications. Don't open it from inside the installer window.
 
-**First launch:** Logologo is free and not notarized by Apple, so macOS may say it "can't be opened" or that Apple "could not verify" it. To allow it once:
-
-- Open **System Settings → Privacy & Security**, scroll down, click **Open Anyway** next to the Logologo message, and confirm.
-- Or run this in Terminal: `xattr -dr com.apple.quarantine /Applications/Logologo.app`
-
-**Requirements:** macOS 14 Sonoma or later, on an Apple Silicon (M-series) Mac.
+**First launch:** Logologo is free and not notarized by Apple, so the first time you open it macOS says *"Logologo" Not Opened*. Click **Done**, then open **System Settings → Privacy & Security**, scroll down, click **Open Anyway** next to the Logologo message, and confirm. You only need to do this once.
 
 ## Build from source
 
