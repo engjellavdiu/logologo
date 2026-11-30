@@ -36,7 +36,7 @@ if pgrep -xq Logologo; then
     sleep 1
 fi
 
-say "Installing to $APP…"
+say "Installing to ${APP}…"
 rm -rf "$APP"
 ditto "$mnt/Logologo.app" "$APP"
 
