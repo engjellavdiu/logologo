@@ -66,3 +66,7 @@ Scripts/testkit-check.sh after    # prove originals are unchanged, list the copi
 ## Credits
 
 Made by **Engjell Avdiu** · [engjellavdiu01@gmail.com](mailto:engjellavdiu01@gmail.com) · [github.com/engjellavdiu/logologo](https://github.com/engjellavdiu/logologo)
+
+## License
+
+[MIT](LICENSE) © 2026 Engjell Avdiu
